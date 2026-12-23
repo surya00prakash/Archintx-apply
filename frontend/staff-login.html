@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Staff Login</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-page">
+
+    <header class="navbar">
+        <a href="index.html" class="brand">
+            <span></span>
+            <span >Archintx<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="nav-actions">
+            <a href="index.html" class="login-link">← Back to Home</a>
+        </div>
+    </header>
+
+
+    <main class="login-main">
+
+        <section class="login-visual">
+
+            <div class="login-visual-content">
+
+                <span class="eyebrow">CAREERBRIDGE STAFF PORTAL</span>
+
+                <h1>Manage talent.<br>
+                    <span>Build opportunities.</span>
+                </h1>
+
+                <p>
+                    Access your management workspace to create job
+                    opportunities and review candidate applications.
+                </p>
+
+                <div class="login-feature">
+                    <span>✓</span>
+                    Manage job postings
+                </div>
+
+                <div class="login-feature">
+                    <span>✓</span>
+                    Review candidate applications
+                </div>
+
+                <div class="login-feature">
+                    <span>✓</span>
+                    Analyse candidate skill matches
+                </div>
+
+            </div>
+
+            <div class="login-decoration">
+                <div class="login-decoration-circle"></div>
+                <div class="login-decoration-card">
+                    <span>✦</span>
+                    <div>
+                        <strong>CareerBridge</strong>
+                        <p>Staff Management Workspace</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <section class="login-form-section">
+
+            <div class="login-card">
+
+                <div class="login-card-icon">C</div>
+
+                <span class="eyebrow">WELCOME BACK</span>
+
+                <h2>Staff Sign In</h2>
+
+                <p class="login-subtitle">
+                    Enter your credentials to access your dashboard.
+                </p>
+
+
+                <form id="login-form">
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your staff email"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+
+                    <button type="submit" class="login-submit-button">
+                        Sign In to Dashboard →
+                    </button>
+
+                    <p id="login-message" class="login-message"></p>
+
+                </form>
+
+                <div class="login-security">
+                    <span>🔒</span>
+                    Secure staff-only access
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="dashboard-footer">
+        © 2026 archintx. Staff Management Workspace.
+    </footer>
+
+
+    <script>
+        const API_URL = "http://localhost:5000";
+
+        const loginForm = document.getElementById("login-form");
+        const loginMessage = document.getElementById("login-message");
+
+        loginForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            const submitButton = loginForm.querySelector("button");
+
+            loginMessage.textContent = "Signing in...";
+            loginMessage.className = "login-message";
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Please wait...";
+
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || "Login failed. Check your credentials.");
+                }
+
+                sessionStorage.setItem("staffToken", result.token);
+
+                window.location.href = "dashboard.html";
+
+            } catch (error) {
+                loginMessage.textContent = error.message;
+                loginMessage.className = "login-message error";
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = "Sign In to Dashboard →";
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Skill Analysis | CareerBridge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="brand">
+            <span class=""></span>
+            <span>Archintx<span class="brand-dot">.</span></span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#jobs">Explore Jobs</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="staff-login.html" class="login-link">Staff Login</a>
+        </div>
+    </header>
+
+    <main class="result-page">
+
+        <section class="result-intro">
+            <div class="result-success-icon">✓</div>
+
+            <span class="eyebrow">APPLICATION ANALYSIS COMPLETE</span>
+
+            <h1>Your skill analysis <span>is ready!</span></h1>
+
+            <p>Here's how your skills compare with the job requirements.</p>
+        </section>
+
+
+        <section class="result-container">
+
+            <div class="score-card">
+
+                <div class="score-heading">
+                    <span class="eyebrow">YOUR JOB MATCH</span>
+                    <h2>Overall Match Score</h2>
+                </div>
+
+                <div class="score-circle" id="score-circle">
+                    <div class="score-circle-inner">
+                        <strong id="match-score">--%</strong>
+                        <span>Skill Match</span>
+                    </div>
+                </div>
+
+                <p class="score-description" id="score-description">
+                    Analysing your skill match...
+                </p>
+
+            </div>
+
+
+            <div class="skills-results">
+
+                <div class="skills-card matched-card">
+                    <div class="skills-heading">
+                        <div class="skills-icon matched-icon">✓</div>
+
+                        <div>
+                            <h3>Matched Skills</h3>
+                            <p>Skills you already have</p>
+                        </div>
+                    </div>
+
+                    <div id="matched-skills" class="skill-tags">
+                        <p>Loading matched skills...</p>
+                    </div>
+                </div>
+
+
+                <div class="skills-card missing-card">
+                    <div class="skills-heading">
+                        <div class="skills-icon missing-icon">↗</div>
+
+                        <div>
+                            <h3>Skills to Pick Up</h3>
+                            <p>Areas you can improve</p>
+                        </div>
+                    </div>
+
+                    <div id="missing-skills" class="skill-tags">
+                        <p>Loading missing skills...</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="result-action-card">
+                <div>
+                    <span class="eyebrow">KEEP MOVING FORWARD</span>
+                    <h2>Every skill brings you closer.</h2>
+                    <p>Continue exploring opportunities and building your career.</p>
+                </div>
+
+                <a href="index.html#jobs" class="result-button">
+                    Explore More Jobs →
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <a href="index.html" class="brand footer-brand">
+                <span class="brand-icon">C</span>
+                <span>CareerBridge<span class="brand-dot">.</span></span>
+            </a>
+
+            <p>Connecting your skills with your next opportunity.</p>
+
+            <a href="staff-login.html">Staff Portal ↗</a>
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 CareerBridge. Built for your next career move.
+        </div>
+    </footer>
+
+    <script src="result.js"></script>
+
+</body>
+</html>

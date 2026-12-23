@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Staff Dashboard | CareerBridge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- Navigation -->
+    <header class="navbar dashboard-navbar">
+
+        <a href="index.html" class="brand">
+            
+            <span>Archintx<span class="brand-dot"></span></span>
+        </a>
+
+        <div class="dashboard-nav-right">
+            <span class="staff-label">
+                <span class="online-dot"></span>
+                Staff Workspace
+            </span>
+
+            <a href="index.html" class="dashboard-home">Home</a>
+
+            <button id="logout-btn" class="logout-button">
+                Logout ↗
+            </button>
+        </div>
+
+    </header>
+
+
+    <main class="dashboard-main">
+
+        <!-- Dashboard Heading -->
+        <section class="dashboard-welcome">
+
+            <div>
+                <span class="eyebrow">MANAGEMENT WORKSPACE</span>
+
+                <h1>Staff <span>Dashboard.</span></h1>
+
+                <p>Manage opportunities and discover promising candidates.</p>
+            </div>
+
+            <div class="dashboard-status">
+                <span class="online-dot"></span>
+                Dashboard Active
+            </div>
+
+        </section>
+
+
+        <!-- Dashboard Overview -->
+        <section class="dashboard-overview">
+
+            <div class="overview-card">
+                <div class="overview-icon purple-icon">✧</div>
+                <div>
+                    <span>JOB MANAGEMENT</span>
+                    <h3>Create Opportunities</h3>
+                    <p>Publish new job openings</p>
+                </div>
+            </div>
+
+            <div class="overview-card">
+                <div class="overview-icon green-icon">✓</div>
+                <div>
+                    <span>CANDIDATE REVIEW</span>
+                    <h3>Review Applications</h3>
+                    <p>Analyse candidate skill matches</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Create Job -->
+        <section class="dashboard-card dashboard-section">
+
+            <div class="dashboard-section-heading">
+
+                <div class="section-title-group">
+                    <div class="section-icon">＋</div>
+
+                    <div>
+                        <span class="eyebrow">OPPORTUNITY MANAGEMENT</span>
+                        <h2>Create New Job</h2>
+                        <p>Add a new opportunity for candidates.</p>
+                    </div>
+                </div>
+
+                <span class="section-number">01</span>
+
+            </div>
+
+
+            <form id="job-form" class="job-create-form">
+
+                <div class="dashboard-form-grid">
+
+                    <div class="form-group">
+                        <label for="title">Job Title</label>
+                        <input
+                            type="text"
+                            id="title"
+                            placeholder="e.g. Frontend Developer"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="track">Job Track</label>
+                        <input
+                            type="text"
+                            id="track"
+                            placeholder="e.g. Web Development"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+                    <label for="requiredSkills">Required Skills</label>
+
+                    <span class="field-hint">
+                        Separate each skill using a comma.
+                    </span>
+
+                    <input
+                        type="text"
+                        id="requiredSkills"
+                        placeholder="HTML, CSS, JavaScript, React"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="description">Job Description</label>
+
+                    <textarea
+                        id="description"
+                        rows="5"
+                        placeholder="Describe the role, responsibilities and expectations..."
+                    ></textarea>
+                </div>
+
+
+                <div class="dashboard-form-footer">
+                    <p>✦ Make sure the required skills are accurate.</p>
+
+                    <button type="submit" class="primary-btn create-job-button">
+                        Create Job Posting →
+                    </button>
+                </div>
+
+            </form>
+
+            <p id="job-message" class="dashboard-message"></p>
+
+        </section>
+
+
+        <!-- Applications -->
+        <section class="dashboard-card dashboard-section">
+
+            <div class="dashboard-section-heading">
+
+                <div class="section-title-group">
+                    <div class="section-icon application-icon">▤</div>
+
+                    <div>
+                        <span class="eyebrow">TALENT MANAGEMENT</span>
+                        <h2>Candidate Applications</h2>
+                        <p>Review submitted applications and skill-match results.</p>
+                    </div>
+                </div>
+
+                <span class="section-number">02</span>
+
+            </div>
+
+
+            <div class="applications-toolbar">
+
+                <div>
+                    <strong>Application Records</strong>
+                    <p>Load the latest candidate submissions.</p>
+                </div>
+
+                <button
+                    id="load-applications-btn"
+                    class="primary-btn load-applications-button"
+                >
+                    ↻ Load Applications
+                </button>
+
+            </div>
+
+
+            <div id="applications-container" class="applications-list">
+                <div class="empty-applications">
+                    <div class="empty-icon">▤</div>
+                    <h3>No applications loaded</h3>
+                    <p>Click the button above to view candidate submissions.</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="dashboard-footer">
+        <p>© 2026 CareerBridge. Staff Management Workspace.</p>
+    </footer>
+
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

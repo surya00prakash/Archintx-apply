@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for a Job | CareerBridge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="brand">
+            <span class=""></span>
+            <span>Archintx<span class="brand-dot"></span></span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#jobs">Explore Jobs</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="staff-login.html" class="login-link">Staff Login</a>
+        </div>
+    </header>
+
+    <main class="apply-page">
+
+        <section class="apply-intro">
+            <span class="eyebrow">TAKE THE NEXT STEP</span>
+            <h1>Your next opportunity <span>starts here.</span></h1>
+            <p>Tell us about yourself and showcase the skills that make you unique.</p>
+        </section>
+
+        <section class="application-layout">
+
+            <div class="application-card">
+
+                <div class="form-heading">
+                    <div>
+                        <span class="eyebrow">JOB APPLICATION</span>
+                        <h2>Candidate Information</h2>
+                    </div>
+                    <span class="form-step">01 / 01</span>
+                </div>
+
+                <form id="application-form">
+
+                    <input type="hidden" id="jobId" name="jobId">
+
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="resumeText">Resume / Skills</label>
+                        <span class="field-hint">
+                            Paste your resume text, including your education,
+                            experience, projects and technical skills.
+                        </span>
+
+                        <textarea
+                            id="resumeText"
+                            name="resumeText"
+                            placeholder="Example:
+
+Education:
+B.E. Computer Science
+
+Technical Skills:
+HTML, CSS, JavaScript, React, Node.js
+
+Projects:
+Developed a responsive web application..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="form-notice">
+                        <span>✦</span>
+                        Your resume will be analysed against the job's required skills.
+                    </div>
+
+                    <button type="submit" class="submit-application">
+                        Submit Application <span>→</span>
+                    </button>
+
+                    <p id="application-message" class="application-message"></p>
+
+                </form>
+
+            </div>
+
+            <aside class="apply-sidebar">
+
+                <div class="sidebar-card">
+                    <div class="sidebar-icon">✧</div>
+                    <h3>Understand your skill match</h3>
+                    <p>Our skill analysis system compares your resume with the job requirements.</p>
+
+                    <div class="benefit-item">
+                        <span>✓</span>
+                        Matched skills
+                    </div>
+
+                    <div class="benefit-item">
+                        <span>✓</span>
+                        Missing skills
+                    </div>
+
+                    <div class="benefit-item">
+                        <span>✓</span>
+                        Overall match score
+                    </div>
+                </div>
+
+                <div class="sidebar-tip">
+                    <strong>Quick tip</strong>
+                    <p>Include relevant technical skills and project experience in your resume text for a more meaningful analysis.</p>
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <a href="index.html" class="brand footer-brand">
+                <span class="brand-icon">C</span>
+                <span><span class="brand-dot">.</span></span>
+            </a>
+            <p>Connecting your skills with your next opportunity.</p>
+            <a href="staff-login.html">Staff Portal ↗</a>
+        </div>
+        <div class="footer-bottom">
+            © 2026 archintx. Built for your next career move.
+        </div>
+    </footer>
+
+    <script src="apply.js"></script>
+
+</body>
+</html>
