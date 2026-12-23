@@ -1,7 +1,7 @@
 
 const Application = require("../models/Application");
 const Job = require("../models/job");
-const calculateSkillMatch = require("../utils/skillmatcher");
+const calculateSkillMatch = require("../utils/skillMatcher");
 
 // Submit a job application
 const submitApplication = async (req, res) => {
